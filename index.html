@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>WhatsApp MD Bot · ZAIBI MD | ZAIBI MALIK OFFICIAL</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Plus Jakarta Sans, Inter & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'Inter', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace'],
+          },
+          colors: {
+            mintBg: '#e8f7f0',
+            cardBorder: '#d5ebe0',
+            navyDark: '#0f172a',
+            terminalDark: '#0b1120',
+            emeraldBrand: '#10b981',
+            electricBlue: '#0ea5e9',
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    body {
+      background-color: #e8f7f0;
+      color: #0f172a;
+      font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+      overflow-x: hidden;
+    }
+
+    .bot-card {
+      background: #ffffff;
+      border-radius: 20px;
+      border: 1px solid #d5ebe0;
+      box-shadow: 0 8px 24px -4px rgba(15, 23, 42, 0.04), 0 2px 6px -1px rgba(16, 185, 129, 0.05);
+    }
+
+    .btn-gradient {
+      background: linear-gradient(90deg, #10b981 0%, #0ea5e9 100%);
+      transition: all 0.25s ease;
+    }
+    .btn-gradient:hover {
+      filter: brightness(1.06);
+      transform: translateY(-1px);
+      box-shadow: 0 10px 20px -5px rgba(16, 185, 129, 0.4);
+    }
+    .btn-gradient:active {
+      transform: scale(0.98);
+    }
+
+    .mode-card-active {
+      background: linear-gradient(145deg, #0f172a 0%, #16243d 100%);
+      border: 2px solid #10b981;
+      box-shadow: 0 10px 25px -5px rgba(16, 185, 129, 0.25);
+      color: #ffffff;
+    }
+
+    .mode-card-inactive {
+      background: #ffffff;
+      border: 1.5px solid #e2e8f0;
+      color: #0f172a;
+    }
+
+    /* Custom subtle scrollbars */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #e8f7f0;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #a7d7c0;
+      border-radius: 999px;
+    }
+
+    @keyframes pulseDot {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.45; transform: scale(1.2); }
+    }
+    .live-dot {
+      animation: pulseDot 1.8s infinite ease-in-out;
+    }
+
+    @keyframes fadeSlideUp {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-reveal {
+      animation: fadeSlideUp 0.35s ease forwards;
+    }
+  </style>
+</head>
+<body class="min-h-screen py-3 px-3 sm:px-5 pb-12 antialiased selection:bg-emerald-500 selection:text-white">
+
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 hidden items-center gap-2.5 bg-slate-900 text-white text-xs sm:text-sm font-medium px-4 py-3 rounded-2xl shadow-xl border border-emerald-500/40">
+    <i class="fa-solid fa-circle-check text-emerald-400"></i>
+    <span id="toast-msg">Copied to clipboard!</span>
+  </div>
+
+  <!-- Main Centered Mobile-First Container -->
+  <main class="max-w-lg mx-auto space-y-4">
+
+    <!-- ========================================== -->
+    <!-- 1. TOP PROFILE & NAVIGATION CARD           -->
+    <!-- ========================================== -->
+    <section class="bot-card p-4">
+      <div class="flex items-center justify-between gap-3">
+        <div class="flex items-center gap-3 min-w-0">
+          <!-- Developer Avatar Badge -->
+          <div class="relative shrink-0">
+            <div class="w-12 h-12 rounded-full bg-gradient-to-tr from-emerald-500 via-teal-500 to-sky-500 p-0.5 shadow-sm overflow-hidden">
+              <img
+                src="https://files.catbox.moe/195b0v.jpg"
+                alt="ZAIBI DEVELOPER"
+                onerror="this.onerror=null; this.src='data:image/svg+xml;utf8,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 200 200%22%3E%3Cdefs%3E%3CradialGradient id=%22bg%22 cx=%2250%25%22 cy=%2250%25%22 r=%2250%25%22%3E%3Cstop offset=%220%25%22 stop-color=%22%230f2942%22/%3E%3Cstop offset=%22100%25%22 stop-color=%22%23040b14%22/%3E%3C/radialGradient%3E%3ClinearGradient id=%22ring%22 x1=%220%25%22 y1=%220%25%22 x2=%22100%25%22 y2=%22100%25%22%3E%3Cstop offset=%220%25%22 stop-color=%22%2300e5ff%22/%3E%3Cstop offset=%22100%25%22 stop-color=%22%2310b981%22/%3E%3C/linearGradient%3E%3C/defs%3E%3Ccircle cx=%22100%22 cy=%22100%22 r=%22100%22 fill=%22url(%23bg)%22/%3E%3Ccircle cx=%22100%22 cy=%22100%22 r=%2288%22 fill=%22none%22 stroke=%22url(%23ring)%22 stroke-width=%226%22/%3E%3Ccircle cx=%22100%22 cy=%22100%22 r=%2278%22 fill=%22none%22 stroke=%22%2300e5ff%22 stroke-opacity=%220.4%22 stroke-width=%222%22/%3E%3Ctext x=%22100%22 y=%2295%22 text-anchor=%22middle%22 fill=%22%23ffffff%22 font-family=%22sans-serif%22 font-weight=%22900%22 font-size=%2230%22 letter-spacing=%222%22%3EZAIBI%3C/text%3E%3Ctext x=%22100%22 y=%22122%22 text-anchor=%22middle%22 fill=%22%2310b981%22 font-family=%22sans-serif%22 font-weight=%22800%22 font-size=%2215%22 letter-spacing=%221.5%22%3EDEVELOPER%3C/text%3E%3C/svg%3E';"
+                class="w-full h-full rounded-full object-cover"
+              />
+            </div>
+            <span class="absolute bottom-0 right-0 w-3.5 h-3.5 bg-emerald-500 border-2 border-white rounded-full"></span>
+          </div>
+
+          <div class="min-w-0">
+            <div class="flex items-center gap-1.5 flex-wrap">
+              <h1 class="text-[15px] sm:text-base font-extrabold text-slate-900 truncate">
+                WhatsApp MD Bot · ZAIBI MD
+              </h1>
+              <span class="inline-flex items-center gap-1 bg-emerald-50 text-emerald-700 border border-emerald-200 text-[11px] font-bold px-2 py-0.5 rounded-full">
+                <i class="fa-solid fa-circle-check text-emerald-500 text-[10px]"></i> Verified
+              </span>
+            </div>
+            <p class="text-xs text-slate-500 font-medium mt-0.5 truncate">
+              By <span class="text-slate-800 font-semibold">Zaibi Malik</span> · 24/7 Cloud Bot
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- 4 Pill Action Buttons -->
+      <div class="grid grid-cols-4 gap-1.5 sm:gap-2 mt-3.5">
+        <button onclick="openCreateBotModal()" class="flex items-center justify-center gap-1.5 bg-emerald-500 hover:bg-emerald-600 text-white text-[11px] sm:text-xs font-bold py-2 px-2 rounded-full shadow-sm transition active:scale-95">
+          <i class="fa-solid fa-robot"></i>
+          <span class="truncate">Bot Studio</span>
+        </button>
+
+        <button onclick="scrollToSection('commands-section')" class="flex items-center justify-center gap-1.5 bg-slate-900 hover:bg-slate-800 text-white text-[11px] sm:text-xs font-bold py-2 px-2 rounded-full shadow-sm transition active:scale-95">
+          <i class="fa-solid fa-terminal text-emerald-400"></i>
+          <span class="truncate">Commands</span>
+        </button>
+
+        <a href="https://whatsapp.com/channel/0029Vb9hhrJ5K3zW0Ivr0q1l" target="_blank" rel="noopener" class="flex items-center justify-center gap-1.5 bg-sky-500 hover:bg-sky-600 text-white text-[11px] sm:text-xs font-bold py-2 px-2 rounded-full shadow-sm transition active:scale-95">
+          <i class="fa-solid fa-tower-broadcast"></i>
+          <span class="truncate">WA Channel</span>
+        </a>
+
+        <a href="https://wa.me/923409990011?text=Assalam-o-Alaikum%20Zaibi%20Malik!%20Mujhe%20ZAIBI%20MD%20Bot%20ke%20baray%20mein%20maloomat%20chahiye." target="_blank" rel="noopener" class="flex items-center justify-center gap-1.5 bg-white hover:bg-emerald-50 text-slate-800 border border-slate-200 text-[11px] sm:text-xs font-bold py-2 px-2 rounded-full transition active:scale-95">
+          <i class="fa-brands fa-whatsapp text-emerald-500 text-sm"></i>
+          <span class="truncate">Chat</span>
+        </a>
+      </div>
+    </section>
+
+    <!-- ========================================== -->
+    <!-- 2. MAIN PAIRING CARD                       -->
+    <!-- ========================================== -->
+    <section id="pairing-section" class="bot-card p-4 sm:p-5">
+      <!-- Heading -->
+      <div class="text-center">
+        <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900 tracking-tight">
+          Connect Your Free WhatsApp Bot
+        </h2>
+        <p class="text-xs sm:text-sm text-slate-500 mt-1">
+          Free 24/7 Bot — Mode choose karein aur number daal kar code lein.
+        </p>
+      </div>
+
+      <!-- STEP 1 · SELECT BOT MODE -->
+      <div class="mt-5">
+        <div class="flex items-center justify-between text-xs mb-2">
+          <span class="font-bold text-slate-500 tracking-wider uppercase flex items-center gap-1.5">
+            <i class="fa-solid fa-sliders text-emerald-600"></i> STEP 1 · SELECT BOT MODE
+          </span>
+          <span id="mode-status-text" class="font-bold text-emerald-600">Main Active</span>
+        </div>
+
+        <div class="grid grid-cols-2 gap-2.5 sm:gap-3">
+          <!-- Main Bot Card -->
+          <div id="card-main-bot" onclick="selectBotMode('main')" class="mode-card-active cursor-pointer rounded-2xl p-3.5 transition-all select-none">
+            <div class="flex items-center justify-between mb-2.5">
+              <div class="w-8 h-8 rounded-xl bg-amber-400/20 border border-amber-400/40 flex items-center justify-center text-amber-400">
+                <i class="fa-solid fa-crown text-sm"></i>
+              </div>
+              <span id="badge-main-bot" class="bg-emerald-500 text-white text-[10px] font-extrabold px-2 py-0.5 rounded-full tracking-wide">
+                ✓ ACTIVE
+              </span>
+            </div>
+            <div class="font-extrabold text-sm sm:text-base">Main Bot</div>
+            <div id="sub-main-bot" class="text-[11px] text-slate-300 mt-0.5 font-medium">ZAIBI MD · Code &amp; QR</div>
+          </div>
+
+          <!-- Mini Bot Card -->
+          <div id="card-mini-bot" onclick="selectBotMode('mini')" class="mode-card-inactive cursor-pointer rounded-2xl p-3.5 transition-all select-none">
+            <div class="flex items-center justify-between mb-2.5">
+              <div class="w-8 h-8 rounded-xl bg-sky-50 border border-sky-200 flex items-center justify-center text-sky-500">
+                <i class="fa-solid fa-robot text-sm"></i>
+              </div>
+              <span id="badge-mini-bot" class="bg-slate-100 text-slate-600 text-[10px] font-extrabold px-2.5 py-0.5 rounded-full tracking-wide">
+                SWITCH
+              </span>
+            </div>
+            <div class="font-extrabold text-sm sm:text-base">Mini Bot</div>
+            <div id="sub-mini-bot" class="text-[11px] text-slate-500 mt-0.5 font-medium">ZAIBI MINI · 8-Digit Code</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Pairing Method Toggle Tabs -->
+      <div class="mt-4 flex justify-center">
+        <div class="inline-flex bg-slate-100 p-1 rounded-full border border-slate-200 w-full sm:w-auto">
+          <button id="tab-pair-code" onclick="selectPairMethod('code')" class="flex-1 sm:flex-initial flex items-center justify-center gap-1.5 btn-gradient text-white text-xs font-bold px-4 py-2 rounded-full shadow-sm transition">
+            <i class="fa-solid fa-key"></i>
+            <span>8-Digit Pair Code</span>
+          </button>
+          <button id="tab-qr-scan" onclick="selectPairMethod('qr')" class="flex-1 sm:flex-initial flex items-center justify-center gap-1.5 text-slate-600 hover:text-slate-900 text-xs font-bold px-4 py-2 rounded-full transition">
+            <i class="fa-solid fa-qrcode"></i>
+            <span>QR Code Scan</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Phone Number Input -->
+      <div class="mt-4 space-y-3">
+        <div class="relative">
+          <span class="absolute inset-y-0 left-3.5 flex items-center text-emerald-600">
+            <i class="fa-solid fa-phone text-sm"></i>
+          </span>
+          <input
+            id="phone-input"
+            type="tel"
+            inputmode="numeric"
+            placeholder="Enter WhatsApp number (e.g. 923409990011)"
+            class="w-full pl-10 pr-4 py-3.5 bg-slate-50 border border-slate-200 focus:border-emerald-500 focus:bg-white focus:ring-2 focus:ring-emerald-500/20 rounded-2xl text-sm font-medium text-slate-900 placeholder:text-slate-400 outline-none transition"
+          />
+        </div>
+
+        <!-- Collapsible Custom 8-Character Pairing Code -->
+        <div>
+          <button type="button" onclick="toggleCustomCode()" class="flex items-center gap-1.5 text-xs font-semibold text-slate-600 hover:text-emerald-700 transition">
+            <i id="custom-code-chevron" class="fa-solid fa-chevron-right text-[10px] transition-transform"></i>
+            <span>Custom 8-Character Pairing Code (Optional: e.g. ZAIB1XMD)</span>
+          </button>
+          <div id="custom-code-box" class="hidden mt-2">
+            <input
+              id="custom-code-input"
+              type="text"
+              maxlength="8"
+              placeholder="Enter 8-char code (e.g. ZAIBI786)"
+              class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 focus:border-emerald-500 focus:bg-white rounded-xl font-mono text-xs uppercase tracking-widest text-slate-900 outline-none"
+            />
+          </div>
+        </div>
+
+        <!-- Full-Width Gradient Button -->
+        <button id="get-code-btn" onclick="handleGetCode()" class="w-full btn-gradient text-white font-extrabold text-sm sm:text-base py-3.5 px-5 rounded-2xl shadow-md flex items-center justify-center gap-2 cursor-pointer">
+          <i class="fa-solid fa-bolt"></i>
+          <span id="get-code-btn-text">Get Code</span>
+        </button>
+      </div>
+
+      <!-- Dynamic Pairing Output Result (Code or QR) -->
+      <div id="pairing-result-box" class="hidden mt-4 animate-reveal">
+        <!-- 8-Digit Pairing Code View -->
+        <div id="result-code-view" class="bg-slate-900 text-white rounded-2xl p-4 border border-emerald-500/50 text-center">
+          <div class="text-[11px] uppercase tracking-wider text-emerald-400 font-bold mb-1">
+            Your 8-Character WhatsApp Pairing Code
+          </div>
+          <div class="flex items-center justify-center gap-3 my-2">
+            <span id="generated-pair-code" class="font-mono text-2xl sm:text-3xl font-extrabold tracking-[0.2em] text-white bg-slate-800/90 px-4 py-2 rounded-xl border border-slate-700">
+              ZAIB-892K
+            </span>
+            <button onclick="copyPairCode()" class="bg-emerald-500 hover:bg-emerald-600 text-white p-3 rounded-xl transition active:scale-95" title="Copy Code">
+              <i class="fa-regular fa-copy text-base"></i>
+            </button>
+          </div>
+          <p class="text-[11px] text-slate-400">
+            WhatsApp &rarr; Linked Devices &rarr; Link with phone number instead &rarr; Paste code
+          </p>
+        </div>
+
+        <!-- QR Code View -->
+        <div id="result-qr-view" class="hidden bg-slate-900 text-white rounded-2xl p-4 border border-sky-500/50 text-center">
+          <div class="text-[11px] uppercase tracking-wider text-sky-400 font-bold mb-2">
+            Scan QR Code in WhatsApp Linked Devices
+          </div>
+          <div class="inline-block bg-white p-3 rounded-2xl shadow-inner">
+            <canvas id="qr-canvas" width="160" height="160" class="block"></canvas>
+          </div>
+          <p class="text-[11px] text-slate-400 mt-2">
+            Session token expires in <span id="qr-timer" class="text-emerald-400 font-mono font-bold">59s</span>
+          </p>
+        </div>
+
+        <!-- Green Confirmation Banner -->
+        <div class="mt-3 bg-emerald-50 border border-emerald-200 rounded-2xl p-3 text-center">
+          <div class="flex items-center justify-center gap-1.5 text-emerald-900 font-bold text-xs sm:text-sm">
+            <i class="fa-solid fa-circle-check text-emerald-600"></i>
+            <span>🎉 WhatsApp Successfully Linked! Bot is now active 24/7.</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- 4-Step Mini Grid -->
+      <div class="grid grid-cols-2 gap-2.5 mt-4">
+        <div class="bg-slate-50/80 border border-slate-200/80 rounded-xl p-2.5 text-center">
+          <div class="text-[10px] font-bold text-slate-400 uppercase tracking-wider">STEP 1</div>
+          <div class="text-xs sm:text-sm font-extrabold text-slate-800 mt-0.5">Enter Number</div>
+        </div>
+        <div class="bg-slate-50/80 border border-slate-200/80 rounded-xl p-2.5 text-center">
+          <div class="text-[10px] font-bold text-slate-400 uppercase tracking-wider">STEP 2</div>
+          <div class="text-xs sm:text-sm font-extrabold text-slate-800 mt-0.5">Tap "Get Code"</div>
+        </div>
+        <div class="bg-slate-50/80 border border-slate-200/80 rounded-xl p-2.5 text-center">
+          <div class="text-[10px] font-bold text-slate-400 uppercase tracking-wider">STEP 3</div>
+          <div class="text-xs sm:text-sm font-extrabold text-slate-800 mt-0.5">Open WhatsApp</div>
+        </div>
+        <div class="bg-slate-50/80 border border-slate-200/80 rounded-xl p-2.5 text-center">
+          <div class="text-[10px] font-bold text-slate-400 uppercase tracking-wider">STEP 4</div>
+          <div class="text-xs sm:text-sm font-extrabold text-slate-800 mt-0.5">Link Device</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================== -->
+    <!-- 3. 49-NODE MAIN CLUSTER DARK CARD          -->
+    <!-- ========================================== -->
+    <!-- 3. LIVE REFERRAL GIVEAWAY CARD             -->
+    <!-- ========================================== -->
+    <!-- 5. POPULAR COMMANDS SECTION                -->
+    <!-- ========================================== -->
+    <section id="commands-section" class="bot-card p-4 sm:p-5">
+      <div class="flex items-center gap-2">
+        <span class="font-mono font-extrabold text-emerald-600 text-base">&gt;_</span>
+        <h3 class="text-base sm:text-lg font-extrabold text-slate-900">Popular Commands</h3>
+      </div>
+      <p class="text-xs text-slate-500 mt-0.5">
+        Kisi bhi command par click karein foran copy ho jayegi:
+      </p>
+
+      <!-- Category Filter Tabs -->
+      <div class="flex items-center gap-1.5 mt-3 overflow-x-auto pb-1">
+        <button onclick="filterCommands('All')" data-cat="All" class="cmd-tab bg-emerald-600 text-white text-xs font-bold px-3.5 py-1.5 rounded-full transition">All</button>
+        <button onclick="filterCommands('Media')" data-cat="Media" class="cmd-tab bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold px-3.5 py-1.5 rounded-full transition">Media</button>
+        <button onclick="filterCommands('AI')" data-cat="AI" class="cmd-tab bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold px-3.5 py-1.5 rounded-full transition">AI</button>
+        <button onclick="filterCommands('GROUP')" data-cat="GROUP" class="cmd-tab bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold px-3.5 py-1.5 rounded-full transition">GROUP</button>
+        <button onclick="filterCommands('Greetings')" data-cat="Greetings" class="cmd-tab bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold px-3.5 py-1.5 rounded-full transition">Greetings</button>
+      </div>
+
+      <!-- 2-Column Grid of Clickable Command Cards -->
+      <div id="commands-grid" class="grid grid-c
